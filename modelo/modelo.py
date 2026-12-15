@@ -33,7 +33,7 @@ def pag(serie,dentro,i,n,extra=''):
 def capa(serie,titulo,sub,simbolo,n):
     k=len(titulo.replace('<em>','').replace('</em>','')); fs=124 if k<34 else 108 if k<50 else 92
     return pag(serie,f'<div class="cap"><h1 style="--fs:{fs}px">{titulo}</h1><p>{sub}</p></div><div class="arco2"></div><div class="arco"></div><svg class="sim" viewBox="0 0 600 520">{simbolo}</svg>',1,n)
-def pe(i,n,fonte=''): return f'<div class="pe"><span>{fonte}</span><i></i><b>{i}/{n}</b></div>'
+def pe(i,n,fonte=''): return f'<div class="pe">{f"<span>{fonte}</span>" if fonte else ""}<i></i><b>{i}/{n}</b></div>'
 def miolo(serie,i,n,titulo,texto,rotulo='',simbolo='',fonte=''):
     s=f'<svg width="330" height="286" viewBox="0 0 600 520" style="margin:0 0 24px -20px">{simbolo}</svg>' if simbolo else ''
     ps=''.join(f'<p>{t}</p>' for t in([texto] if isinstance(texto,str) else texto))
